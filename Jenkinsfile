@@ -49,7 +49,7 @@ pipeline {
                         bat "docker build -t %IMAGE_NAME%:%IMAGE_TAG% -t %IMAGE_NAME%:latest ."
 
                         echo 'Logging in and pushing image to Docker Hub'
-                        withCredentials([usernamePassword(credentialsId: 'dockerhub-credentials', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+                        withCredentials([usernamePassword(credentialsId: 'dockerhub-credentials1', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
                             bat 'echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin'
                             bat "docker push %IMAGE_NAME%:%IMAGE_TAG%"
                             bat "docker push %IMAGE_NAME%:latest"
