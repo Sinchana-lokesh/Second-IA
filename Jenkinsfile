@@ -5,7 +5,7 @@ pipeline {
         maven 'Maven3'
     }
     environment {
-        IMAGE_NAME = 'DOCKERHUB_USERNAME/second-ia'
+        IMAGE_NAME = 'sinchanaci155/second-ia'
         IMAGE_TAG = 'latest'
     }
     stages {
@@ -16,20 +16,14 @@ pipeline {
         }
         stage('Build') {
             steps {
-                echo 'Building Java project'
-                bat 'mvn -B clean compile'
+                echo 'Cleaning and building Java project'
+                bat 'mvn -B clean package'
             }
         }
         stage('Test') {
             steps {
                 echo 'Executing JUnit tests'
                 bat 'mvn -B test'
-            }
-        }
-        stage('Package') {
-            steps {
-                echo 'Packaging JAR file'
-                bat 'mvn -B package -DskipTests'
             }
         }
         stage('SonarQube Analysis') {
